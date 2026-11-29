@@ -5,6 +5,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\UserApiController;
 
 Route::get('/', [StudentController::class, 'index'])->name('students.index');
 Route::get('/students', [StudentController::class, 'index']);
@@ -34,3 +35,5 @@ Route::post('/admin/logout', [AdminController::class, 'logout'])->name('admin.lo
 Route::get('/enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
 Route::get('/enrollments/create', [EnrollmentController::class, 'create'])->name('enrollments.create');
 Route::post('/enrollments', [EnrollmentController::class, 'store'])->name('enrollments.store');
+
+Route::get('users-api', [UserApiController::class, 'index']);
