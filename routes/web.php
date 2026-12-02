@@ -6,6 +6,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\UserApiController;
+use App\Http\Controllers\CountryApiController;
 
 Route::get('/', [StudentController::class, 'index'])->name('students.index');
 Route::get('/students', [StudentController::class, 'index']);
@@ -36,4 +37,5 @@ Route::get('/enrollments', [EnrollmentController::class, 'index'])->name('enroll
 Route::get('/enrollments/create', [EnrollmentController::class, 'create'])->name('enrollments.create');
 Route::post('/enrollments', [EnrollmentController::class, 'store'])->name('enrollments.store');
 
-Route::get('users-api', [UserApiController::class, 'index']);
+Route::get('/users-api', [UserApiController::class, 'index']);
+Route::get('/countries-api', [CountryApiController::class, 'index'])->name('countries.index');
