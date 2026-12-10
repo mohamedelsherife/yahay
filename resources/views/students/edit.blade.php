@@ -30,6 +30,11 @@
         <label for="email">Student Email:</label>
         <input type="email" name="email" value="{{ old('email', $student->email) }}" required id="email">
 
+        <label for="password">Portal Password:</label>
+        <input type="password" name="password" id="password" autocomplete="new-password"
+               placeholder="{{ $student->password ? 'Leave empty to keep the current password' : 'No password yet: set one so the student can log in' }}">
+        @error('password') <small class="error">{{ $message }}</small> @enderror
+
         <label for="image">Student Image:</label>
         @if($student->image)
             <img src="{{ asset('storage/students/' . $student->image) }}" alt="student image" width="70" height="70">

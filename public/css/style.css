@@ -668,3 +668,718 @@ td a {
         flex: 1;
     }
 }
+/* ========== إدارة مجموعات المواد ========== */
+input[type="time"] {
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.muted {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.group-card {
+    max-width: 1000px;
+    margin: 0 auto 28px;
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.group-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.group-card__head h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+}
+
+.group-card__head p {
+    margin: 0;
+}
+
+.group-card table {
+    width: 100%;
+    margin: 16px 0;
+}
+
+.group-card details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.group-card h4 {
+    margin: 0 0 12px;
+}
+
+form.inline-form,
+form.flat-form {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+form.flat-form > button[type="submit"] {
+    width: auto;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0 14px;
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger-dark);
+    box-shadow: none;
+}
+
+/* ========== شريط تنقل الأدمن ========== */
+.admin-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin: -40px -20px 36px;
+    padding: 12px 28px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-nav__brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.admin-nav__brand:hover {
+    text-decoration: none;
+}
+
+.admin-nav__toggle,
+.admin-nav__burger {
+    display: none;
+}
+
+.admin-nav__menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.admin-nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-nav__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.admin-nav__links a:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+    text-decoration: none;
+}
+
+.admin-nav__links a.is-active {
+    color: #fff;
+    background: var(--primary);
+}
+
+.admin-nav__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.admin-nav__user form {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.admin-nav__user form > button[type="submit"] {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 14px;
+    background: var(--danger);
+    box-shadow: none;
+}
+
+.admin-nav__user form > button[type="submit"]:hover {
+    background: var(--danger-dark);
+}
+
+@media (max-width: 860px) {
+    .admin-nav {
+        justify-content: space-between;
+    }
+
+    .admin-nav__burger {
+        display: inline-flex;
+        padding: 6px 10px;
+        margin: 0;
+        font-size: 20px;
+        color: var(--text);
+        cursor: pointer;
+    }
+
+    .admin-nav__menu {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-nav__toggle:checked ~ .admin-nav__menu {
+        display: flex;
+    }
+
+    .admin-nav__links {
+        flex-direction: column;
+    }
+
+    .admin-nav__links a {
+        width: 100%;
+    }
+
+    .admin-nav__user {
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+    }
+}
+
+/* ========== فورم المجموعة ومواعيدها ========== */
+.group-card h3 {
+    margin: 0 0 16px;
+}
+
+.group-card table td {
+    vertical-align: top;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.time-chip {
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+td a.btn-edit {
+    background: var(--warning);
+}
+
+td a.btn-edit:hover {
+    background: var(--warning-dark);
+    box-shadow: none;
+}
+
+.lecture-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.2fr 40px;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.lecture-row > select,
+.lecture-row > input {
+    margin: 0;
+}
+
+.lecture-row--head {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.lecture-row.has-error > select,
+.lecture-row.has-error > input {
+    border-color: var(--danger);
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: var(--text-muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.icon-btn:hover {
+    color: #fff;
+    background: var(--danger);
+    border-color: var(--danger);
+    box-shadow: none;
+}
+
+.group-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+    .lecture-row {
+        grid-template-columns: 1fr 1fr;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed var(--border);
+    }
+
+    .lecture-row--head {
+        display: none;
+    }
+}
+
+/* ========== صفحة تسجيل الطلاب (خطوات) ========== */
+.alert-list {
+    text-align: left;
+}
+
+.alert-list ul {
+    margin-top: 8px;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.step {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.step__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.step select {
+    margin-bottom: 0;
+}
+
+.group-options {
+    display: grid;
+    gap: 8px;
+}
+
+.group-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 14px;
+    font-weight: 400;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.group-option:hover {
+    border-color: #c7d2fe;
+    background: var(--primary-soft);
+}
+
+.group-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.group-option:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.group-option input[type="radio"] {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.group-option__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.group-option__name {
+    font-weight: 700;
+}
+
+.group-option__times {
+    margin-top: 4px;
+}
+
+.seats {
+    flex-shrink: 0;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #166534;
+    background: #dcfce7;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.seats--low {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.seats--full {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.student-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.student-tools input[type="search"] {
+    flex: 1;
+    min-width: 200px;
+    margin: 0;
+}
+
+.student-tools button {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.student-status {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-status:empty {
+    display: none;
+}
+
+.enrollment-option.is-blocked {
+    cursor: not-allowed;
+    background: #f8fafc;
+}
+
+.enrollment-option.is-blocked .student-status {
+    color: var(--text-muted);
+}
+
+.enrollment-option.is-conflict {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.enrollment-option.is-conflict .student-status {
+    color: var(--danger-dark);
+}
+
+.enroll-summary {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border-radius: 10px;
+}
+
+.enroll-summary.is-warning {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+/* ========== بوابة الطالب ========== */
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.auth-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+    font-size: 28px;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 50%;
+}
+
+.auth-card h1 {
+    margin-bottom: 4px;
+}
+
+.auth-card__subtitle {
+    margin: 0 0 20px;
+}
+
+.auth-card form {
+    text-align: left;
+}
+
+.auth-card .alert-error,
+.auth-card .alert-success {
+    margin-bottom: 16px;
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-head h3 {
+    margin: 0;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filters input,
+.filters select {
+    width: auto;
+    min-width: 180px;
+    margin: 0;
+    padding: 8px 12px;
+}
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+}
+
+.week__day {
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.week__name {
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.week__slot {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: var(--surface);
+    border-left: 3px solid var(--primary);
+    border-radius: 6px;
+}
+
+.week__time {
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.course-block {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.course-block__head {
+    margin-bottom: 10px;
+}
+
+.group-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.group-row__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.group-row__reason {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--danger-dark);
+}
+
+.group-row.is-blocked {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.group-row form.inline-form button {
+    padding: 8px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .group-row {
+        flex-wrap: wrap;
+    }
+}
+
+/* ========== صفحة Add Course للطالب ========== */
+.group-option.is-conflict {
+    opacity: 1;
+    cursor: not-allowed;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.group-option.is-conflict:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.group-options .alert-error {
+    max-width: none;
+    margin: 0 0 8px;
+    text-align: left;
+}
+
+a.btn-add-course {
+    background: var(--success);
+}
+
+a.btn-add-course:hover {
+    background: var(--success-dark);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+}
+
+.conflict-box {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--danger);
+    border-radius: 10px;
+}
+
+.conflict-box p {
+    margin: 6px 0 0;
+}
+
+/* ========== تغيير المجموعة ========== */
+.current-group {
+    padding: 12px 14px;
+    background: var(--primary-soft);
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+}
+
+.current-group > div {
+    margin-top: 6px;
+}

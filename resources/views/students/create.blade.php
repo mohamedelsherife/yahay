@@ -32,6 +32,11 @@
         @error('email') <small class="error">{{ $message }}</small> @enderror
         <br><br>
 
+        <label for="password">Portal Password (optional)</label>
+        <input type="password" name="password" id="password" autocomplete="new-password" placeholder="The student uses it to log in and register courses">
+        @error('password') <small class="error">{{ $message }}</small> @enderror
+        <br><br>
+
         <label for="image">student image</label>
         <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp">
         @error('image') <small class="error">{{ $message }}</small> @enderror
