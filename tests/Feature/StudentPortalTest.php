@@ -256,7 +256,7 @@ class StudentPortalTest extends TestCase
 
     public function test_admin_can_set_a_student_password(): void
     {
-        $this->put(route('students.update', $this->student->id), [
+        $this->withSession(['admin_id' => 1])->put(route('students.update', $this->student->id), [
             'name' => 'Omar',
             'email' => 'omar@example.com',
             'password' => 'newpass123',

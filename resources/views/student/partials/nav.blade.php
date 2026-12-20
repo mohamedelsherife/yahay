@@ -2,6 +2,7 @@
     $studentLinks = [
         ['route' => 'student.courses', 'icon' => 'fa-list-check', 'label' => 'My Courses'],
         ['route' => 'student.courses.add', 'icon' => 'fa-plus', 'label' => 'Add Course'],
+        ['route' => 'student.results', 'icon' => 'fa-square-poll-vertical', 'label' => 'My Results'],
     ];
 @endphp
 

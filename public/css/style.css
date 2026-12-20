@@ -1383,3 +1383,30 @@ a.btn-add-course:hover {
 .current-group > div {
     margin-top: 6px;
 }
+
+/* ========== النتائج والتقديرات ========== */
+.results-table input[type="number"] {
+    max-width: 110px;
+    margin-bottom: 0;
+    padding: 8px 10px;
+}
+
+.results-table input.is-invalid {
+    border-color: var(--danger);
+    background: #fef2f2;
+}
+
+.grade {
+    display: inline-block;
+    min-width: 32px;
+    padding: 3px 10px;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 999px;
+}
+
+.grade--a { color: #166534; background: #dcfce7; }
+.grade--b { color: #1e40af; background: #dbeafe; }
+.grade--c { color: #854d0e; background: #fef9c3; }
+.grade--d { color: #9a3412; background: #ffedd5; }
+.grade--f { color: #991b1b; background: #fee2e2; }

@@ -29,6 +29,8 @@ class EnrollmentTest extends TestCase
     {
         parent::setUp();
 
+        $this->withSession(['admin_id' => 1]);
+
         $this->databases = Course::create(['name' => 'Databases', 'code' => 'CS301', 'credit_hours' => 3, 'course_semester' => 3, 'course_prereq' => false]);
         $this->networks = Course::create(['name' => 'Networks', 'code' => 'CS302', 'credit_hours' => 3, 'course_semester' => 3, 'course_prereq' => false]);
 

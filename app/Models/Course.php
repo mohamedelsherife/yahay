@@ -19,7 +19,7 @@ class Course extends Model
     public function students()
     {
         return $this->belongsToMany(Student::class)
-            ->withPivot('course_group_id')
+            ->withPivot('course_group_id', 'midterm', 'final_exam')
             ->withTimestamps();
     }
 

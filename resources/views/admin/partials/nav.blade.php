@@ -5,6 +5,7 @@
         ['route' => 'courses.index', 'active' => 'courses.*', 'icon' => 'fa-book', 'label' => 'Courses'],
         ['route' => 'students.index', 'active' => 'students.*', 'icon' => 'fa-user-graduate', 'label' => 'Students'],
         ['route' => 'enrollments.index', 'active' => 'enrollments.*', 'icon' => 'fa-clipboard-list', 'label' => 'Enrollments'],
+        ['route' => 'admin.results.index', 'active' => 'admin.results.*', 'icon' => 'fa-square-poll-vertical', 'label' => 'Results'],
     ];
 @endphp
 

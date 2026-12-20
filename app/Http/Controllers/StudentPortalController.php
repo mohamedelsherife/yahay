@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Grade;
 use App\Models\Course;
 use App\Models\CourseGroup;
 use App\Models\GroupLecture;
@@ -19,12 +20,8 @@ class StudentPortalController extends Controller
 {
     public function __construct(private EnrollmentRules $rules) {}
 
-    public function loginForm(Request $request): View|RedirectResponse
+    public function loginForm(): View
     {
-        if ($request->session()->has('student_id')) {
-            return redirect()->route('student.courses');
-        }
-
         return view('student.login');
     }
 
@@ -235,9 +232,36 @@ class StudentPortalController extends Controller
             return back()->with('error', "You are not registered in {$course->name}.");
         }
 
+        $registered = $student->courses->firstWhere('id', $course->id);
+
+        if ($registered->pivot->midterm !== null || $registered->pivot->final_exam !== null) {
+            return back()->with('error', "You cannot drop {$course->name} because your marks have already been entered.");
+        }
+
         $student->courses()->detach($course->id);
 
         return back()->with('success', "You dropped {$course->name}.");
+    }
+
+    /** The student's midterm, final exam, total and letter grade in every registered course. */
+    public function results(Request $request): View
+    {
+        $student = $this->currentStudent($request);
+
+        $results = $student->courses->sortBy('name')->map(fn (Course $course): array => [
+            'course' => $course,
+            'midterm' => $course->pivot->midterm,
+            'finalExam' => $course->pivot->final_exam,
+            'total' => Grade::total($course->pivot->midterm, $course->pivot->final_exam),
+            'grade' => Grade::fromMarks($course->pivot->midterm, $course->pivot->final_exam),
+        ])->values();
+
+        return view('student.results', [
+            'student' => $student,
+            'results' => $results,
+            'midtermMax' => Grade::MIDTERM_MAX,
+            'finalMax' => Grade::FINAL_MAX,
+        ]);
     }
 
     private function currentStudent(Request $request): Student
